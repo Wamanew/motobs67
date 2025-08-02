@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <title>حجز خدمة مشاوير مطار | مطوبس</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --dark-blue: #0A1A2F;
+      --light-gold: #F5E6C8;
+      --cream: #F8F4E9;
+      --black: #000000;
+      --white: #FFFFFF;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      background-color: var(--dark-blue);
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--dark-blue) 0%, #000 100%);
+      padding: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1280') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .logo-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 5px;
+      background-color: var(--dark-blue);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+    
+    .logo-text {
+      text-align: center;
+    }
+    
+    .logo-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--gold), var(--light-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+    
+    .logo-text p {
+      font-size: 1rem;
+      color: var(--light-gold);
+      font-weight: 300;
+    }
+    
+    nav {
+      background: rgba(10, 26, 47, 0.95);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    
+    .small-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+    
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(10, 26, 47, 0.98);
+      padding: 20px;
+      z-index: 99;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .nav-links.active {
+      display: flex;
+    }
+    
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-links a i {
+      color: var(--gold);
+      width: 18px;
+      text-align: center;
+    }
+    
+    .nav-links a:hover {
+      color: var(--gold);
+      padding-right: 8px;
+    }
+    
+    .mobile-menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+      padding: 5px;
+    }
+    
+    .mobile-menu-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    main {
+      flex: 1;
+      padding: 30px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin: 0 auto 40px;
+      font-size: 1.8rem;
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    .section-title i {
+      margin-left: 10px;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    
+    .developer {
+      text-align: center;
+      margin: 20px 0 30px;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+    
+    .developer span {
+      font-weight: 700;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .service {
+      background: linear-gradient(145deg, rgba(10, 26, 47, 0.8) 0%, rgba(0, 0, 0, 0.8) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+    
+    .service::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+    
+    .service:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+    
+    .service:hover::before {
+      opacity: 1;
+    }
+    
+    .service-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: linear-gradient(to right, var(--gold), var(--light-gold));
+      color: var(--dark-blue);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(212, 175, 55, 0.3);
+    }
+    
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    }
+    
+    .service h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    
+    .service p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: var(--cream);
+      line-height: 1.7;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(to right, var(--gold), var(--light-gold));
+      color: var(--dark-blue);
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+      min-width: 120px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: none;
+    }
+    
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+    }
+    
+    .service-form {
+      margin-top: 25px;
+      animation: fadeIn 0.5s ease;
+      background: linear-gradient(145deg, rgba(10, 26, 47, 0.8) 0%, rgba(0, 0, 0, 0.8) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+    }
+    
+    .service-form.show {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .form-group {
+      margin-bottom: 18px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      background: rgba(10, 26, 47, 0.7);
+      color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .tracking-section {
+      margin: 50px 0;
+      background: linear-gradient(145deg, rgba(10, 26, 47, 0.8) 0%, rgba(0, 0, 0, 0.8) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+    }
+    
+    .tracking-map {
+      width: 100%;
+      height: 200px;
+      background-color: #111;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    footer {
+      background: linear-gradient(to bottom, var(--dark-blue) 0%, #000 100%);
+      padding: 40px 0 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .footer-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      margin-bottom: 15px;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+    }
+    
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .social-links a:hover {
+      background: var(--gold);
+      color: var(--dark-blue);
+      transform: translateY(-3px);
+    }
+    
+    .contact-info {
+      margin: 15px 0;
+    }
+    
+    .contact-info p {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+    
+    .contact-info i {
+      color: var(--gold);
+      width: 18px;
+      text-align: center;
+    }
+    
+    .copyright {
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      font-size: 0.85rem;
+      color: rgba(248, 244, 233, 0.7);
+    }
+    
+    .progress-container {
+      width: 100%;
+      height: 5px;
+      background: rgba(10, 26, 47, 0.5);
+      border-radius: 3px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--gold), var(--light-gold));
+      width: 0%;
+      transition: width 1s ease;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .alert {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      display: none;
+    }
+    
+    .alert-success {
+      background-color: rgba(40, 167, 69, 0.2);
+      border: 1px solid rgba(40, 167, 69, 0.3);
+      color: #28a745;
+    }
+    
+    .alert-error {
+      background-color: rgba(220, 53, 69, 0.2);
+      border: 1px solid rgba(220, 53, 69, 0.3);
+      color: #dc3545;
+    }
+    
+    /* أنماط جديدة لنظام الإبلاغ عن الأخطاء */
+    .error-reporting {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 9999;
+    }
+    
+    .error-btn {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .error-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .error-panel {
+      display: none;
+      background-color: white;
+      color: #333;
+      border-radius: 8px;
+      padding: 15px;
+      width: 300px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .error-panel h3 {
+      margin-top: 0;
+      color: #dc3545;
+      text-align: center;
+    }
+    
+    .error-panel textarea {
+      width: 100%;
+      height: 100px;
+      margin: 10px 0;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    .error-panel button {
+      background-color: var(--gold);
+      color: var(--dark-blue);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .error-panel button:hover {
+      background-color: var(--light-gold);
+    }
+    
+    @media (min-width: 576px) {
+      .logo {
+        gap: 20px;
+      }
+      
+      .logo-img {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .logo-text h1 {
+        font-size: 2.2rem;
+      }
+      
+      .logo-text p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .services-grid {
+        gap: 30px;
+      }
+      
+      .service {
+        padding: 30px;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .header-content {
+        flex-direction: row;
+        justify-content: center;
+        gap: 40px;
+        text-align: right;
+      }
+      
+      .logo {
+        margin-bottom: 0;
+      }
+      
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .nav-links {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        background: transparent;
+        padding: 0;
+        border: none;
+      }
+      
+      .nav-links a {
+        padding: 5px 12px;
+        border: none;
+        font-size: 0.95rem;
+      }
+      
+      .mobile-menu-btn {
+        display: none;
+      }
+      
+      .tracking-map {
+        height: 250px;
+      }
+    }
+    
+    @media (min-width: 992px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .service {
+        padding: 35px;
+      }
+    }
+    
+    @media (min-width: 1200px) {
+      .container {
+        padding: 0 30px;
+      }
+      
+      .services-grid {
+        gap: 35px;
+      }
+      
+      .tracking-map {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">
+        <img src="logo.png" alt="شعار مطوبس للتوصيل الذكي" class="logo-img">
+        <div class="logo-text">
+          <h1>مطوبس للتوصيل الذكي</h1>
+          <p>نظام متكامل لخدمات النقل والتوصيل</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <nav>
+    <div class="container nav-container">
+      <img src="logo.png" alt="شعار مطوبس صغير" class="small-logo">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#services"><i class="fas fa-concierge-bell"></i> الخدمات</a>
+        <a href="index.html#tracking"><i class="fas fa-map-marked-alt"></i> تتبع الطلب</a>
+        <a href="index.html#about"><i class="fas fa-info-circle"></i> عن الشركة</a>
+        <a href="index.html#contact"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="container">
+    <div class="service-form show" style="margin-top: 30px;">
+      <h2 class="section-title">
+        <i class="fas fa-plane"></i> حجز خدمة مشاوير مطار
+      </h2>
+      <form id="form2" onsubmit="return processForm(this, event)">
+        <input type="hidden" name="service" value="مشاوير مطار">
+        
+        <div class="form-group">
+          <label for="name2">الاسم الكامل</label>
+          <input type="text" id="name2" name="name" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="phone2">رقم الهاتف</label>
+          <input type="tel" id="phone2" name="phone" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="flight2">رقم الرحلة (اختياري)</label>
+          <input type="text" id="flight2" name="flight" class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label for="date2">تاريخ ووقت الاستلام</label>
+          <input type="datetime-local" id="date2" name="date" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="details2">تفاصيل إضافية</label>
+          <textarea id="details2" name="details" class="form-control" placeholder="مكان الاستلام، عدد الأمتعة، أي متطلبات خاصة"></textarea>
+        </div>
+        
+        <input type="hidden" name="location" class="location">
+        
+        <div class="progress-container hidden" id="progress2">
+          <div class="progress-bar"></div>
+        </div>
+        
+        <div class="alert alert-success hidden" id="success2">
+          <i class="fas fa-check-circle"></i> تم إرسال طلبك بنجاح، سنتصل بك قريباً!
+        </div>
+        
+        <div class="alert alert-error hidden" id="error2">
+          <i class="fas fa-exclamation-circle"></i> حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى.
+        </div>
+        
+        <button type="submit" class="btn">
+          <i class="fas fa-paper-plane"></i> تأكيد الحجز
+        </button>
+      </form>
+    </div>
+  </main>
+  
+  <footer id="contact">
+    <div class="container footer-content">
+      <img src="logo.png" alt="شعار مطوبس للتوصيل الذكي" class="footer-logo">
+      
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/201234567890"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+      
+      <div class="contact-info">
+        <p><i class="fas fa-phone-alt"></i> 01234567890</p>
+        <p><i class="fas fa-envelope"></i> agjmtffkcfffkcjvmvkv887@gmail.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> العنوان: مدينة مطوبس، مصر</p>
+      </div>
+      
+      <div class="copyright">
+        <p>© 2025 جميع الحقوق محفوظة - مطوبس للتوصيل الذكي</p>
+        <p>إشراف كريم ياسر</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="error-reporting">
+    <div class="error-panel" id="errorPanel">
+      <h3>الإبلاغ عن خطأ</h3>
+      <p>لطفاً صف المشكلة التي واجهتها:</p>
+      <textarea id="errorDescription" placeholder="ماذا حدث؟ أي صفحة؟ ما الخطوات التي تتسببت في المشكلة؟"></textarea>
+      <button onclick="sendErrorReport()">إرسال التقرير</button>
+    </div>
+    <button class="error-btn" onclick="toggleErrorPanel()">
+      <i class="fas fa-bug"></i>
+    </button>
+  </div>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = '6681571450:AAFz1hA4mH6ehMIFktk9mjazPjau6Fydk2M';
+    const TELEGRAM_CHAT_ID = '6981676408';
+    
+    function sendToTelegram(data) {
+      const message = formatMessage(data);
+      
+      try {
+        const response = fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+          })
+        });
+        
+        return response.json();
+      } catch (error) {
+        console.error('Error sending to Telegram:', error);
+        return { ok: false };
+      }
+    }
+    
+    function formatMessage(data) {
+      let message = `<b>طلب خدمة جديد</b>\n\n`;
+      message += `<b>الخدمة:</b> ${data.service}\n`;
+      message += `<b>الاسم:</b> ${data.name}\n`;
+      message += `<b>الهاتف:</b> ${data.phone}\n`;
+      
+      if (data.date) message += `<b>التاريخ:</b> ${data.date}\n`;
+      if (data.flight) message += `<b>رقم الرحلة:</b> ${data.flight}\n`;
+      if (data.car_type) message += `<b>نوع السيارة:</b> ${data.car_type}\n`;
+      if (data.hours) message += `<b>عدد الساعات:</b> ${data.hours}\n`;
+      if (data.rental_type) message += `<b>نوع التأجير:</b> ${data.rental_type}\n`;
+      if (data.rental_period) message += `<b>مدة التأجير:</b> ${data.rental_period}\n`;
+      if (data.address) message += `<b>العنوان:</b> ${data.address}\n`;
+      if (data.location) message += `<b>الموقع:</b> <a href="${data.location}">رابط الموقع</a>\n`;
+      if (data.details) message += `\n<b>التفاصيل:</b>\n${data.details}\n`;
+      
+      return message;
+    }
+
+    async function processForm(form, event) {
+      event.preventDefault();
+      
+      const formId = form.id;
+      const progressBar = form.querySelector('.progress-container');
+      const bar = progressBar.querySelector('.progress-bar');
+      const successAlert = form.querySelector('.alert-success');
+      const errorAlert = form.querySelector('.alert-error');
+
+      successAlert.classList.add('hidden');
+      errorAlert.classList.add('hidden');
+      
+      progressBar.classList.remove('hidden');
+      bar.style.width = '0%';
+      
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 5;
+        bar.style.width = `${progress}%`;
+        if (progress >= 100) clearInterval(interval);
+      }, 100);
+      
+      const formData = new FormData(form);
+      const data = {};
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+      
+      try {
+        const position = await getLocation();
+        data.location = `https://www.google.com/maps/place/$${position.coords.latitude},${position.coords.longitude}`;
+        form.querySelector('.location').value = data.location;
+      } catch (error) {
+        console.error("خطأ في الحصول على الموقع:", error);
+        data.location = "لم يتم تحديد الموقع";
+        form.querySelector('.location').value = data.location;
+      }
+      
+      setTimeout(async () => {
+        try {
+          const result = await sendToTelegram(data);
+          
+          if (result.ok) {
+            if (successAlert) {
+              successAlert.classList.remove('hidden');
+              form.reset();
+            }
+          } else {
+            if (errorAlert) {
+              errorAlert.classList.remove('hidden');
+            }
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          if (errorAlert) {
+            errorAlert.classList.remove('hidden');
+          }
+        } finally {
+          bar.style.width = '100%';
+          setTimeout(() => {
+            progressBar.classList.add('hidden');
+          }, 1000);
+        }
+      }, 1500);
+      
+      return false;
+    }
+    
+    function getLocation() {
+      return new Promise((resolve, reject) => {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            resolve,
+            error => reject(new Error("تم رفض طلب الموقع من قبل المستخدم.")),
+            { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+          );
+        } else {
+          reject(new Error("متصفحك لا يدعم تحديد الموقع."));
+        }
+      });
+    }
+
+    function toggleErrorPanel() {
+      const panel = document.getElementById('errorPanel');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function sendErrorReport() {
+      const description = document.getElementById('errorDescription').value;
+      if (!description) {
+        alert('الرجاء إدخال وصف للمشكلة');
+        return;
+      }
+
+      const errorData = {
+        error: description,
+        page: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: new Date().toISOString()
+      };
+
+      const errorMessage = `<b>تقرير خطأ</b>\n\n` +
+                          `<b>الصفحة:</b> ${errorData.page}\n` +
+                          `<b>الوقت:</b> ${new Date(errorData.timestamp).toLocaleString()}\n` +
+                          `<b>المتصفح:</b> ${errorData.userAgent}\n\n` +
+                          `<b>وصف الخطأ:</b>\n${errorData.error}`;
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: errorMessage,
+          parse_mode: 'HTML'
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.ok) {
+          alert('شكراً لك! تم إرسال تقرير الخطأ بنجاح.');
+          document.getElementById('errorDescription').value = '';
+          toggleErrorPanel();
+        } else {
+          alert('حدث خطأ أثناء إرسال التقرير. يرجى المحاولة مرة أخرى.');
+        }
+      })
+      .catch(error => {
+        alert('حدث خطأ أثناء إرسال التقرير. يرجى المحاولة مرة أخرى.');
+        console.error('Error:', error);
+      });
+    }
+
+    window.onerror = function(message, source, lineno, colno, error) {
+      const errorData = {
+        message: message,
+        source: source,
+        line: lineno,
+        column: colno,
+        stack: error?.stack,
+        userAgent: navigator.userAgent,
+        timestamp: new Date().toISOString()
+      };
+
+      const errorMessage = `<b>خطأ غير معالج</b>\n\n` +
+                          `<b>الصفحة:</b> ${errorData.source}\n` +
+                          `<b>الخط:</b> ${errorData.line}:${errorData.column}\n` +
+                          `<b>الوقت:</b> ${new Date(errorData.timestamp).toLocaleString()}\n` +
+                          `<b>المتصفح:</b> ${errorData.userAgent}\n\n` +
+                          `<b>الرسالة:</b>\n${errorData.message}\n\n` +
+                          `<b>Stack Trace:</b>\n<code>${errorData.stack || 'غير متوفر'}</code>`;
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: errorMessage,
+          parse_mode: 'HTML'
+        })
+      });
+
+      return false;
+    };
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      mobileMenuBtn.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+      });
+      
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
